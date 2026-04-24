@@ -1,0 +1,219 @@
+1. Write a C program to find the maximum of three numbers without using logical operators.
+
+#include <stdio.h>
+
+int main() {
+    int a, b, c, max;
+
+    printf("Enter three numbers:\n");
+    scanf("%d %d %d", &a, &b, &c);
+
+    max = a;
+
+    if (b > max) {
+        max = b;
+    }
+
+    if (c > max) {
+        max = c;
+    }
+    printf("Maximum number is: %d\n", max);
+
+    return 0;
+}
+out put:
+10 25 15
+Maximum number is: 25
+2.  Write a  C program to check whether the given year is leap year or not by adding century leap year or non-century leap year in the output (Eg: 2000 is a century leap year, 2024 is a non-century leap year)
+#include <stdio.h>
+
+int main() {
+    int year;
+
+    printf("Enter a year: ");
+    scanf("%d", &year);
+
+    if (year % 400 == 0) {
+        printf("%d is a century leap year\n", year);
+    }
+    else if (year % 100 == 0) {
+        printf("%d is not a leap year\n", year);
+    }
+    else if (year % 4 == 0) {
+        printf("%d is a non-century leap year\n", year);
+    }
+    else {
+        printf("%d is not a leap year\n", year);
+    }
+
+    return 0;
+}
+out put:
+ 2026
+2026 is not a leap year
+3. Write a C program to find whether the entered character is alphabet / digit / special character. If the entered character is an alphabet then say it is vowel or consonant without using built in functions.
+#include <stdio.h>
+
+int main() {
+    char ch;
+
+    printf("Enter a character: ");
+    scanf(" %c", &ch);
+
+    if ((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z')) {
+        printf("It is an alphabet.\n");
+
+        if (ch == 'A' || ch == 'E' || ch == 'I' || ch == 'O' || ch == 'U' ||
+            ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u') {
+            printf("It is a vowel.\n");
+        } else {
+            printf("It is a consonant.\n");
+        }
+    }
+    else if (ch >= '0' && ch <= '9') {
+        printf("It is a digit.\n");
+    }
+    else {
+        printf("It is a special character.\n");
+    }
+
+    return 0;
+}
+out put:
+ BEAST
+It is an alphabet.
+It is a consonant.
+4. Write a  C program for simple ATM simulation with operations Check Balance, Deposit,  Withdraw,  Exit using switch and update balance accordingly.
+#include <stdio.h>
+
+int main() {
+    int choice;
+    float balance = 1000.0;  // Initial balance
+    float amount;
+
+    do {
+        printf("\n--- ATM Menu ---\n");
+        printf("1. Check Balance\n");
+        printf("2. Deposit\n");
+        printf("3. Withdraw\n");
+        printf("4. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch(choice) {
+            case 1:
+                printf("Current Balance: %.2f\n", balance);
+                break;
+
+            case 2:
+                printf("Enter amount to deposit: ");
+                scanf("%f", &amount);
+                if (amount > 0) {
+                    balance += amount;
+                    printf("Amount deposited successfully.\n");
+                } else {
+                    printf("Invalid amount.\n");
+                }
+                break;
+
+            case 3:
+                printf("Enter amount to withdraw: ");
+                scanf("%f", &amount);
+                if (amount > 0 && amount <= balance) {
+                    balance -= amount;
+                    printf("Amount withdrawn successfully.\n");
+                } else {
+                    printf("Insufficient balance or invalid amount.\n");
+                }
+                break;
+
+            case 4:
+                printf("Thank you for using ATM.\n");
+                break;
+
+            default:
+                printf("Invalid choice. Try again.\n");
+        }
+
+    } while(choice != 4);
+
+    return 0;
+}
+output:
+ATM Menu 
+1. Check Balance
+2. Deposit
+3. Withdraw
+4. Exit
+Enter your choice: 1. Check Balance
+Current Balance: 1000.00
+
+5. Write a C program for menu driven calculator using switch statement.
+#include <stdio.h>
+
+int main() {
+    int choice;
+    float num1, num2, result;
+
+    do {
+        printf("\n--- Calculator Menu ---\n");
+        printf("1. Addition\n");
+        printf("2. Subtraction\n");
+        printf("3. Multiplication\n");
+        printf("4. Division\n");
+        printf("5. Exit\n");
+
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        if (choice >= 1 && choice <= 4) {
+            printf("Enter two numbers: ");
+            scanf("%f %f", &num1, &num2);
+        }
+
+        switch (choice) {
+            case 1:
+                result = num1 + num2;
+                printf("Result = %.2f\n", result);
+                break;
+
+            case 2:
+                result = num1 - num2;
+                printf("Result = %.2f\n", result);
+                break;
+
+            case 3:
+                result = num1 * num2;
+                printf("Result = %.2f\n", result);
+                break;
+
+            case 4:
+                if (num2 != 0) {
+                    result = num1 / num2;
+                    printf("Result = %.2f\n", result);
+                } else {
+                    printf("Error: Division by zero is not allowed.\n");
+                }
+                break;
+
+            case 5:
+                printf("Exiting calculator...\n");
+                break;
+
+            default:
+                printf("Invalid choice. Please try again.\n");
+        }
+
+    } while (choice != 5);
+
+    return 0;
+}
+output:
+ Calculator Menu 
+1. Addition
+2. Subtraction
+3. Multiplication
+4. Division
+5. Exit
+Enter your choice: 1. Addition
+Enter two numbers: Result = 0.00
